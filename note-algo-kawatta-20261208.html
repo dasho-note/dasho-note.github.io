@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「noteアルゴリズムが変わった」は本当か。公式発表と観測を確かめた調査記録｜売れてるnote研究所</title>
+<meta name="description" content="noteのアルゴリズムが変わったという観測が相次ぐ中、公式の発表・ヘルプと書き手の観測記事を並べて確かめた調査記録。公式に裏が取れている変化は2つだけで、「11月5日に変わった」という公式発表はなく、書き手の観測は割れていました。売れてるnote研究所の調査レポートです。">
+<link rel="icon" type="image/png" href="https://dasho-note.github.io/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="売れてるnote研究所">
+<meta property="og:title" content="「noteアルゴリズムが変わった」は本当か。公式発表と観測を確かめた調査記録｜売れてるnote研究所">
+<meta property="og:description" content="公式に裏が取れている変化は2つだけ。「11月5日に変わった」という公式発表はなく、観測は割れていました。">
+<meta property="og:url" content="https://dasho-note.github.io/note-algo-kawatta-20261208.html">
+<meta property="og:image" content="https://dasho-note.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GQWHS9QV71"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GQWHS9QV71');</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:#333;background:#fffaf3;line-height:1.8}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+a{color:#e07b00}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:2px solid #f39800}
+header.site .logo{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#f39800;text-decoration:none}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-size:1.55rem;line-height:1.5;margin:28px 0 8px}
+.meta{color:#888;font-size:.85rem;margin-bottom:24px}
+h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.15rem;border-left:6px solid #f39800;padding-left:10px;margin:36px 0 12px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}
+th,td{border:1px solid #f0dcc0;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fdeeda}
+td.c{text-align:center;white-space:nowrap}
+.sum td:last-child{text-align:center;font-weight:700}
+.tblwrap{overflow-x:auto}
+.note{background:#fff;border:1px solid #f0dcc0;border-radius:10px;padding:14px 16px;font-size:.9rem}
+.toc{background:#fff;border:1px solid #f0dcc0;border-radius:10px;padding:14px 16px;margin:20px 0}
+.toc p{margin:0 0 8px;font-weight:700;font-family:"Zen Maru Gothic",sans-serif}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:2px 0}
+blockquote{background:#fff;border-left:6px solid #f39800;margin:16px 0;padding:10px 16px;font-size:.95rem}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid #eee;color:#999;font-size:.8rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://dasho-note.github.io/note-algo-kawatta-20261208.html#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://dasho-note.github.io/note-algo-kawatta-20261208.html"
+      },
+      "headline": "「noteアルゴリズムが変わった」は本当か。公式発表と観測を確かめた調査記録",
+      "description": "「過去24時間に買われた」かどうかをnote側の表示で判別し、実際に売れている有料記事12本と売れていない88本の無料部分（文字数・段落・画像・見出し）を比べた調査記録。",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ja-JP",
+      "author": {
+        "@id": "https://dasho-note.github.io/#dasho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "売れてるnote研究所",
+        "url": "https://dasho-note.github.io/"
+      },
+      "articleSection": [
+        "無料本文",
+        "調査記録"
+      ],
+      "keywords": [
+        "note 無料部分",
+        "有料note 売れる",
+        "note 買われています"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://dasho-note.github.io/note-algo-kawatta-20261208.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "売れてるnote研究所",
+          "item": "https://dasho-note.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "売れているnoteの無料部分はどう作られているか。有料記事100本の調査記録",
+          "item": "https://dasho-note.github.io/note-algo-kawatta-20261208.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dasho-note.github.io/note-algo-kawatta-20261208.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "この調査では何を調べましたか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "note内検索（副業まわりの7語）から集めた有料記事100本について、記事ページに出る「買われています 過去24時間」の表示で実際に売れているかを判別し、2026年12月8日時点で売れていた12本と売れていない88本の無料部分（文字数・段落数・見出し数・画像数・リンク数）を比べました。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "何が分かりましたか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "売れている記事の無料部分は、文字数の中央値が3,215字で売れていない記事（1,639字）の約2倍あり、段落は短く区切られていました。無料部分に画像がある記事は53本中10本（19％）が売れていたのに対し、画像が0枚の記事は47本中2本（4％）しか売れていませんでした。「無料部分2,000字以上 かつ 画像1枚以上」の記事は24本中8本（33％）が売れていました。一方、見出しの数、目次の有無、末尾の購入予告文には差が見えませんでした。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "この調査に限界はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "母集団は検索で見つかる有料記事であり、有料note全体ではありません。また1時点の断面なので、無料部分の形が売上を作ったという因果までは言えません。無料部分が短くても、著者の規模や高評価の蓄積で補って売れている記事も3本ありました。今後は同じ100本を毎日取り直し、売れ続ける記事の形が保たれるかを確認します。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+<a class="logo" href="https://dasho-note.github.io/">売れてるnote研究所</a>
+<a href="https://dasho-note.github.io/">トップページへ</a>
+</header>
+
+<h1>「noteアルゴリズムが変わった」は本当か。公式発表と書き手の観測を並べて確かめました</h1>
+<p class="meta">調査日：2026年12月8日｜売れてるnote研究所の調査記録｜note版：<a href="https://note.com/dasho_note/n/n34a73b5d301f">noteの記事で読む</a></p>
+
+<p>「noteのアルゴリズムが変わった」。この1ヶ月、その言葉を何度も見ました。11月5日に変わった、12月7日にまた変わった、という観測が書き手の間で続いています。では公式は何と言っているのか。公式の発表・ヘルプ（公式情報8件）と、書き手の観測・検証記事（22件）を集めて並べ、確かめた記録です。先に結論を書くと、公式に裏が取れている変化は2つだけでした。「11月5日に変わった」という公式発表はなく、書き手の観測は割れていました。</p>
+
+<div class="toc">
+<p>目次</p>
+<ol>
+<li><a href="#method">調べ方</a></li>
+<li><a href="#result1">結果1：公式に裏が取れている変化は2つ</a></li>
+<li><a href="#result2">結果2：「11月5日に変わった」説には公式発表がなかった</a></li>
+<li><a href="#result3">結果3：観測で一致している点と、割れている点</a></li>
+<li><a href="#next">研究所はどう確かめるか</a></li>
+<li><a href="#genkai">分かっていないこと</a></li>
+<li><a href="#related">関連する調査記録</a></li>
+<li><a href="#faq">この調査について（よくある質問）</a></li>
+</ol>
+</div>
+
+<h2 id="method">調べ方</h2>
+<ul>
+<li>公式情報：note公式の発表・お知らせ、公式インタビュー、公式ヘルプの仕様ページから、レコメンド／おすすめ表示／検索／キーワードページの仕組みに触れたものを集めました（8件、一次資料を開いて確認）</li>
+<li>書き手の観測：note内検索で見つかるアルゴリズムの観測・検証記事を集めました（新規16件＋既把握6件）</li>
+<li>書き手の主張は「本人の報告・未確認」として扱い、公式の一次資料で裏が取れたものだけを「公式に裏が取れている」と書きます</li>
+</ul>
+
+<h2 id="result1">結果1：公式に裏が取れている変化は2つ</h2>
+<ul>
+<li><strong>2026年2月のレコメンド全面刷新</strong>（<a href="https://note.jp/n/nce2c203cc6fb">公式発表</a>／<a href="https://note.jp/n/nf016d2c0bc2f">舞台裏インタビュー</a>）：AIが本文を読んで内容を理解し、カテゴリ・トピックに分けて読者の行動履歴と合わせる仕組み。「フォロワー数が少ないクリエイターでも、おもしろい記事を書けばより多くの読者に届く」と明記。優先基準は体験にもとづく一次情報で、AI生成文のそのまま貼り付けは表示の優先順位が下がる。カテゴリごとに効く要素が違う（映画は鮮度、子育ては共感・実用性）</li>
+<li><strong>2026年9月15日のキーワードページ化</strong>（<a href="https://www.help-note.com/hc/ja/articles/62344323192857">公式ヘルプ</a>）：検索のキーワードページはハッシュタグの有無では決まらず、AIが本文の関連性で判断する。タグがあっても内容が合わなければ出ず、タグがなくても内容が合えば出る</li>
+<li>前提として、順位（人気・急上昇）の判定基準は公式が「公開していない」と<a href="https://www.help-note.com/hc/ja/articles/4403256523289">ヘルプに明記</a>しています。順位の「式」は公式の側からは確かめようがありません</li>
+</ul>
+
+<h2 id="result2">結果2：「11月5日に変わった」説には公式発表がなかった</h2>
+<ul>
+<li>変わったとする観測：中野英仁さんの初期の記事（2026-11-07）や12月7日の記事、ぽてむしさんの棚の観測、インプレッション減少の実測記事など、複数あります</li>
+<li>変わっていないとする記録：レンさんは自分の記事103本のPV推移で「変わっていなかった」とし、ADELNIO LABさんは公式のお知らせ・公式note・エンジニアブログ・公式Xを当たって、一般向け変更の公式発表が存在しないことを確認しています</li>
+<li>判定：公式発表はなし。観測は割れている。「変わった」とも「変わっていない」とも、今の材料では言えません</li>
+</ul>
+
+<h2 id="result3">結果3：観測で一致している点と、割れている点</h2>
+<ul>
+<li>一致：ハッシュタグの上限が100個から30個になった観測（画面で確認できる仕様の話）。キーワードページ化の観測は公式ヘルプの仕様変更と時期・内容が一致</li>
+<li>割れている：順位の決まり方（「評価の式が解けた」という主張は未検証）、高評価の重み、スキの賞味期限の有無</li>
+</ul>
+
+<h2 id="next">研究所はどう確かめるか</h2>
+<ul>
+<li>棚の定点観測：タグやカテゴリの人気の並び（棚）を固定し、週1回、同じ項目（順位、スキ、高評価、公開からの日数、著者フォロワー数、タグの有無）で数え続けます。変わったかどうかは、並びの前後の差で見ます</li>
+<li>売れている側の観測：有料記事の「買われています 過去24時間」の表示で実際に売れている記事を判別し、表示の並びと売れている記事の並びを同じ土俵で比べます</li>
+<li>分からないことは、分からないと書きます</li>
+</ul>
+
+<h2 id="genkai">分かっていないこと</h2>
+<ul>
+<li>画面で見える「人気」の並びと、データとして取れる並びが同じ決まりで動いているかは未確認です</li>
+<li>アカウントごとに仕様の反映が違うという観測は、自分の範囲では測れません</li>
+<li>読了や紹介が評価に入っているかは、外からは取れません</li>
+</ul>
+
+<h2 id="related">関連する調査記録</h2>
+<p>・<a href="https://note.com/dasho_note/n/n34a73b5d301f">この調査のnote版</a>（読みやすい形はこちら）<br>
+・<a href="https://dasho-note.github.io/note-free-section-sold-100.html">売れているnoteの無料部分はどう作られているか。有料記事100本を数えた記録</a><br>
+・<a href="https://dasho-note.github.io/note-search-fukugyo-79.html">noteのおすすめ表示は本当か。検索「副業」79件のプレ調査記録</a><br>
+・<a href="https://dasho-note.github.io/">売れてるnote研究所トップページ</a>（調査の一覧はこちら）</p>
+
+<h2 id="faq">この調査について（よくある質問）</h2>
+<p><strong>Q. この調査では何を調べましたか？</strong><br>
+A. noteのアルゴリズムが変わったという観測が相次ぐ中、公式の発表・お知らせ・インタビュー・ヘルプ（8件）と、書き手の観測・検証記事（22件）を集めて並べ、公式の一次資料で裏が取れる変化がどれだけあるかを確かめました。</p>
+<p><strong>Q. 何が分かりましたか？</strong><br>
+A. 公式に裏が取れている変化は、2026年2月のレコメンド全面刷新と、2026年9月15日のキーワードページ化の2つでした。「11月5日にアルゴリズムが変わった」という公式発表は存在せず、書き手の観測も「変わった」と「変わっていなかった」で割れていました。また、順位の判定基準は公式が公開していないため、順位の「式」は外からは検証できません。</p>
+<p><strong>Q. この調査に限界はありますか？</strong><br>
+A. 書き手の観測は本人の環境での記録であり、研究所が再現確認したものではありません。今後は棚の定点観測（同じ並びを週1回数え続ける方法）で、変化の有無を自分の採取で確かめていきます。</p>
+
+<footer>
+売れてるnote研究所（所長ふわ／実践者だしょ）｜<a href="https://dasho-note.github.io/">トップページへ</a>｜基礎：<a href="https://dasho-note.github.io/toha-yuryo-note.html">有料noteとは</a>
+</footer>
+</div>
+</body>
+</html>
