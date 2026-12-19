@@ -1,7 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>血液型×誕生日占い | 売れてるnote研究所</title>
-<meta name="description" content="血液型と誕生日で見る、今日の総合運・個別運・全ランキング・相性占い。研究所のネタ枠です。">
+<meta name="description" content="血液型と誕生日で見る今日の占い。総合運・個別運・血液型×誕生月48通りの全ランキング・相性占い。年末年始に家族で楽しめる、売れてるnote研究所のネタ枠です。">
+<link rel="canonical" href="https://dasho-note.github.io/uranai.html">
+<meta property="og:title" content="血液型×誕生日占い | 売れてるnote研究所">
+<meta property="og:description" content="総合運・個別運・全ランキング・相性占い。家族で盛り上がる年末のネタ枠です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dasho-note.github.io/uranai.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"血液型×誕生日占い","url":"https://dasho-note.github.io/uranai.html","applicationCategory":"EntertainmentApplication","inLanguage":"ja"}</script>
 <style>
 body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;background:#fff8ec;color:#3c2a14;margin:0;padding:24px;line-height:1.7}
 main{max-width:760px;margin:auto}
@@ -39,6 +45,9 @@ a{color:#c85e14}
 <div id="compatResult"></div>
 </div>
 
+<div class="card"><h2>根拠について</h2>
+<p>血液型で性格や運勢が決まるという科学的な根拠は確認されていません。この占いの数字は、日付・血液型・誕生日を決まった計算に入れて作っています。同じ日・同じ条件なら同じ結果になるので、家族で見比べられます。</p>
+<p>研究所らしく言うと、これは「数えた結果」ではなく「決めた計算の結果」です。年末年始の話題として楽しんでください。</p></div>
 <p class="note">研究所は普段、売れているnoteを数えています。このページは息抜きのネタ枠です。</p>
 </main>
 <script>
@@ -60,13 +69,22 @@ function run(){
  rank.sort((a,b)=>b[1]-a[1]);
  const myMonth=+birth.split('-')[1];
  const myRank=rank.findIndex(r=>r[0]===b+'型・'+myMonth+'月生まれ')+1;
- document.getElementById('result').innerHTML=
+ window._share='血液型×誕生日占い '+b+'型・'+myMonth+'月生まれは今日'+total+'点、48通り中'+myRank+'位でした。';document.getElementById('result').innerHTML=
   '<p class="score">'+total+'点 '+stars(total)+'</p>'+
   '<p><strong>'+WORDS[hash(base)%WORDS.length]+'</strong>。ラッキーアイテムは'+ITEMS[hash(base+'|item')%ITEMS.length]+'。</p>'+
   '<h3>個別運</h3>'+parts.map(([n,s])=>'<div class="row"><span>'+n+'</span><span class="bar"><i style="width:'+s+'%"></i></span><span>'+s+'</span></div>').join('')+
   '<h3>全ランキング（血液型×誕生月 48通り）</h3><p>あなたは <strong>'+myRank+'位</strong> です。</p><ol>'+
-  rank.slice(0,10).map(r=>'<li>'+r[0]+'：'+r[1]+'点</li>').join('')+'</ol>';
+  rank.slice(0,10).map(r=>'<li>'+r[0]+'：'+r[1]+'点</li>').join('')+'</ol>'+shareHtml();
 }
+function shareHtml(){
+ const url='https://dasho-note.github.io/uranai.html';
+ const text=encodeURIComponent(window._share||'血液型×誕生日占い');
+ return '<p><button onclick="copyResult()">結果をコピー</button> '+
+ '<a target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text='+text+'%20'+encodeURIComponent(url)+'">Threadsに貼る</a> ／ '+
+ '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+text+'&url='+encodeURIComponent(url)+'">Xに貼る</a></p>'+
+ '<p class="note">コメントの代わりに、結果を貼って比べ合えます。</p>';
+}
+function copyResult(){navigator.clipboard.writeText((window._share||'')+' https://dasho-note.github.io/uranai.html');alert('コピーしました')}
 function compat(){
  const a=document.getElementById('blood').value+'|'+document.getElementById('birth').value;
  const b=document.getElementById('blood2').value+'|'+document.getElementById('birth2').value;
