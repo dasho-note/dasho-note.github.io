@@ -92,10 +92,9 @@ function saveImage(){
  x.fillStyle='#fff8ec';x.fillRect(0,0,1200,630);
  x.fillStyle='#e06c1f';x.fillRect(0,0,1200,110);
  x.fillStyle='#fff';x.font='bold 44px sans-serif';x.fillText('血液型×誕生日占い',60,72);
- x.fillStyle='#3c2a14';x.font='bold 52px sans-serif';
- const lines=(window._share||'').split('。');
- x.fillText(lines[0]||'',60,240);
- x.font='44px sans-serif';x.fillText((lines[1]||'')+'。',60,330);
+ x.fillStyle='#3c2a14';x.font='bold 56px sans-serif';
+ const m=(window._share||'').match(/([A-Z]+型・[0-9]+月生まれ)は今日([0-9]+)点、48通り中([0-9]+)位/);
+ if(m){x.fillText(m[1],60,240);x.font='bold 72px sans-serif';x.fillText(m[2]+'点',60,340);x.font='44px sans-serif';x.fillText('48通り中 '+m[3]+'位',60,420)}
  x.font='36px sans-serif';x.fillStyle='#8a6a45';
  x.fillText('売れてるnote研究所 ネタ枠',60,500);
  x.fillText('dasho-note.github.io/uranai.html',60,560);
