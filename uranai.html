@@ -99,7 +99,12 @@ function saveImage(){
  x.font='36px sans-serif';x.fillStyle='#8a6a45';
  x.fillText('売れてるnote研究所 ネタ枠',60,500);
  x.fillText('dasho-note.github.io/uranai.html',60,560);
- const a=document.createElement('a');a.download='uranai-result.png';a.href=c.toDataURL('image/png');a.click();
+ const url=c.toDataURL('image/png');
+ let img=document.getElementById('resultImg');
+ if(!img){img=document.createElement('img');img.id='resultImg';img.style.cssText='width:100%;border-radius:12px;margin-top:12px';document.getElementById('result').appendChild(img)}
+ img.src=url;
+ const a=document.createElement('a');a.download='uranai-result.png';a.href=url;document.body.appendChild(a);a.click();a.remove();
+ alert('画像を表示しました。長押しで保存できます');
 }
 function compat(){
  const a=document.getElementById('blood').value+'|'+document.getElementById('birth').value;
