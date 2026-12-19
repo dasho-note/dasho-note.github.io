@@ -79,12 +79,26 @@ function run(){
 function shareHtml(){
  const url='https://dasho-note.github.io/uranai.html';
  const text=encodeURIComponent(window._share||'血液型×誕生日占い');
- return '<p><button onclick="copyResult()">結果をコピー</button> '+
+ return '<p><button onclick="copyResult()">結果をコピー</button> <button onclick="saveImage()">結果画像を保存</button> '+
  '<a target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text='+text+'%20'+encodeURIComponent(url)+'">Threadsに貼る</a> ／ '+
  '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+text+'&url='+encodeURIComponent(url)+'">Xに貼る</a></p>'+
  '<p class="note">コメントの代わりに、結果を貼って比べ合えます。</p>';
 }
 function copyResult(){navigator.clipboard.writeText((window._share||'')+' https://dasho-note.github.io/uranai.html');alert('コピーしました')}
+function saveImage(){
+ const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+ x.fillStyle='#fff8ec';x.fillRect(0,0,1200,630);
+ x.fillStyle='#e06c1f';x.fillRect(0,0,1200,110);
+ x.fillStyle='#fff';x.font='bold 44px sans-serif';x.fillText('血液型×誕生日占い',60,72);
+ x.fillStyle='#3c2a14';x.font='bold 64px sans-serif';
+ const lines=(window._share||'').split('。');
+ x.fillText(lines[0]||'',60,240);
+ x.font='44px sans-serif';x.fillText((lines[1]||'')+'。',60,330);
+ x.font='36px sans-serif';x.fillStyle='#8a6a45';
+ x.fillText('売れてるnote研究所 ネタ枠',60,500);
+ x.fillText('dasho-note.github.io/uranai.html',60,560);
+ const a=document.createElement('a');a.download='uranai-result.png';a.href=c.toDataURL('image/png');a.click();
+}
 function compat(){
  const a=document.getElementById('blood').value+'|'+document.getElementById('birth').value;
  const b=document.getElementById('blood2').value+'|'+document.getElementById('birth2').value;
