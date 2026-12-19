@@ -101,10 +101,11 @@ function saveImage(){
  x.fillText('dasho-note.github.io/uranai.html',60,560);
  const url=c.toDataURL('image/png');
  let img=document.getElementById('resultImg');
- if(!img){img=document.createElement('img');img.id='resultImg';img.style.cssText='width:100%;border-radius:12px;margin-top:12px';document.getElementById('result').appendChild(img)}
+ if(!img){img=document.createElement('img');img.id='resultImg';img.alt='占い結果画像';img.style.cssText='width:100%;border-radius:12px;margin-top:12px;display:block'}
  img.src=url;
- const a=document.createElement('a');a.download='uranai-result.png';a.href=url;document.body.appendChild(a);a.click();a.remove();
- alert('画像を表示しました。長押しで保存できます');
+ const btn=document.querySelector('button[onclick="saveImage()"]');
+ if(btn)btn.closest('p').after(img);else document.getElementById('result').appendChild(img);
+ img.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function compat(){
  const a=document.getElementById('blood').value+'|'+document.getElementById('birth').value;
