@@ -17,6 +17,10 @@
 <option value="660000">夫婦＋高校生1人</option>
 <option value="990000">夫婦＋高校生1人＋大学生1人</option>
 </select>
+<label>老人扶養親族の人数（70歳以上の扶養親族）</label>
+<input id="elderly" type="number" value="0" min="0" step="1">
+<label>その他の控除の目安（円、生命保険料控除など。分からなければ0）</label>
+<input id="other" type="number" value="0" step="10000">
 <button onclick="calc()">目安を計算する</button>
 <div id="result"></div>
 <p>計算の置き方：社会保険料は年収の15%、住民税の基礎控除43万円、家族控除は住民税の額で概算しています。住宅ローン控除、医療費控除、iDeCoなどがある人は上限が変わります。</p>
@@ -42,7 +46,7 @@ function taxRate(taxable){
 }
 function calc(){
   var income=Number(document.getElementById('income').value)||0;
-  var family=Number(document.getElementById('family').value)||0;
+  var family=(Number(document.getElementById('family').value)||0)+(Number(document.getElementById('elderly').value)||0)*380000+(Number(document.getElementById('other').value)||0);
   var shotoku=Math.max(0,income-kyuyoKojo(income));
   var shakai=income*0.15;
   var juminKazei=Math.max(0,shotoku-shakai-430000-family);
